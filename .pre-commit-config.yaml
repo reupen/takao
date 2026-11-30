@@ -22,7 +22,7 @@ repos:
       - id: prettier
         types_or: [css, javascript, json, markdown, ts, yaml]
   - repo: https://github.com/Riverside-Healthcare/djLint
-    rev: v1.54.0
+    rev: v1.54.2
     hooks:
       - id: djlint-jinja
         types_or: ["jinja"]
