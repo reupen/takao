@@ -17,12 +17,12 @@ repos:
         args: [--fix]
       - id: ruff-format
   - repo: https://github.com/rbubley/mirrors-prettier
-    rev: v3.10.1
+    rev: v3.10.2
     hooks:
       - id: prettier
         types_or: [css, javascript, json, markdown, ts, yaml]
   - repo: https://github.com/Riverside-Healthcare/djLint
-    rev: v1.54.2
+    rev: v1.54.5
     hooks:
       - id: djlint-jinja
         types_or: ["jinja"]
