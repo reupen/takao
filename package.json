@@ -16,7 +16,7 @@
     "@babel/cli": "^8.1.5",
     "@babel/preset-env": "^8.1.5",
     "@babel/preset-typescript": "^8.1.5",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "cssnano": "^9.9.0",
     "http-server": "^14.1.1",
     "postcss": "^8.5.34",
