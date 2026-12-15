@@ -19,7 +19,7 @@
     "@playwright/test": "^1.65.2",
     "cssnano": "^10.1.1",
     "http-server": "^14.1.1",
-    "postcss": "^8.5.34",
+    "postcss": "^8.5.35",
     "postcss-cli": "^12.0.0",
     "postcss-custom-media": "^12.0.4",
     "postcss-import": "^17.0.1",
