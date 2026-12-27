@@ -14,7 +14,8 @@ build:
     post_create_environment:
       - pip install uv
     pre_install:
-      - npm install
-      - npm run build
+      - npm install -g pnpm
+      - pnpm ci
+      - pnpm run build
     post_install:
       - VIRTUAL_ENV=$READTHEDOCS_VIRTUALENV_PATH uv sync --active

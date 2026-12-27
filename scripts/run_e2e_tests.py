@@ -4,4 +4,6 @@ from utils.container import run_in_playwright_container
 
 if __name__ == "__main__":
     build_docs()
-    run_in_playwright_container("npm install && npm exec --no -- playwright test")
+    run_in_playwright_container(
+        "npm install -g pnpm && pnpm ci && pnpm exec -- playwright test"
+    )

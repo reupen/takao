@@ -2,6 +2,10 @@ name: Test
 
 on:
   pull_request:
+  push:
+    branches:
+      - main
+      - test/*
   workflow_call:
   workflow_dispatch:
 
@@ -9,8 +13,6 @@ jobs:
   build-docs:
     name: Build docs
     runs-on: ubuntu-latest
-    outputs:
-      version: ${{ steps.get-version.outputs.version }}
     steps:
       - name: Git clone repository
         uses: actions/checkout@v7
@@ -21,16 +23,14 @@ jobs:
         with:
           enable-cache: true
 
-      - uses: actions/setup-node@v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v3
 
       - name: Install Python dependencies
         run: uv sync
 
       - name: Install Node.js dependencies
-        run: npm install
+        run: pnpm ci
 
       - name: Build docs
         run: |
@@ -53,6 +53,9 @@ jobs:
       - name: Git clone repository
         uses: actions/checkout@v7
 
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v3
+
       - id: get-version
         name: Get Playwright version
         run: |
@@ -71,13 +74,11 @@ jobs:
       - name: Git clone repository
         uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
+      - name: Set up pnpm and Node.js
+        uses: pnpm/setup@v3
 
       - name: Install Node.js dependencies
-        run: npm install
+        run: pnpm ci
 
       - name: Download built docs
         uses: actions/download-artifact@v8
@@ -89,7 +90,7 @@ jobs:
         run: tar -xzf /tmp/docs.tar.gz
 
       - name: Run e2e tests
-        run: npm exec --no -- playwright test
+        run: pnpm exec playwright test
 
       - uses: actions/upload-artifact@v7
         if: always()

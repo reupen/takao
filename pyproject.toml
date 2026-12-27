@@ -3,7 +3,7 @@ name = "takao"
 version = "0.2.2"
 description = "A dark theme for Sphinx."
 authors = [{ name = "Reupen Shah" }]
-requires-python = ">=3.11"
+requires-python = ">=3.14"
 dependencies = [
     "sphinx>=4",
 ]

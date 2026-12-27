@@ -3,8 +3,15 @@
   "dependencies": {
     "inter-ui": "^4.1.1"
   },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12",
+      "onFail": "download"
+    }
+  },
   "scripts": {
-    "build": "npm run build:css && npm run build:js",
+    "build": "pnpm run build:css && pnpm run build:js",
     "build:css": "postcss -o takao/static/takao.css static/styles/index.pcss",
     "postbuild:css": "shx cp \"node_modules/inter-ui/LICENSE.txt\" \"takao/static/inter-ui/\"",
     "build:js": "babel -o takao/static/takao.js static/takao.ts",
@@ -17,6 +24,7 @@
     "@babel/preset-env": "^8.1.5",
     "@babel/preset-typescript": "^8.1.8",
     "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
     "cssnano": "^10.2.0",
     "http-server": "^14.1.1",
     "postcss": "^8.5.35",

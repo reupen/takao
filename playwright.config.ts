@@ -67,7 +67,7 @@ export default defineConfig({
     "{testDir}/__screenshots__/{testFilePath}/{arg}--{projectName}{ext}",
 
   webServer: {
-    command: "npm run start",
+    command: "pnpm run start",
     port: 8080,
   },
 });

@@ -41,8 +41,8 @@ which
 
 ## Development
 
-Development of Takao requires Python 3.11, [uv](https://docs.astral.sh/uv/) and
-Node.js 22.
+Development of Takao requires Python 3.11, [uv](https://docs.astral.sh/uv/),
+Node.js 24 and [pnpm](https://pnpm.io).
 
 ### Set up
 
@@ -55,7 +55,7 @@ Node.js 22.
 2. Install Node.js dependencies:
 
    ```shell
-   npm install
+   pnpm install
    ```
 
 ### Build a wheel
