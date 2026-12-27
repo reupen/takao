@@ -3,7 +3,7 @@ from subprocess import run
 
 
 def build():
-    run(["npm", "run", "build"], check=True, shell=True)
+    run(["pnpm", "run", "build"], check=True, shell=True)
     run(["uv", "build"], check=True, shell=True)
 
 

@@ -3,7 +3,7 @@ from pathlib import PurePath
 from platform import system
 from subprocess import run
 
-from .npm import get_dependency_version
+from .pnpm import get_dependency_version
 
 IS_WINDOWS = system() == "Windows"
 ROOT_DIR = PurePath(__file__).parents[2]
@@ -13,7 +13,7 @@ CONTAINER_RUNNER = os.environ.get(
 
 
 def run_in_playwright_container(arg):
-    playwright_version = get_dependency_version("node_modules/@playwright/test")
+    playwright_version = get_dependency_version("@playwright/test")
     command = [
         CONTAINER_RUNNER,
         "run",
@@ -24,6 +24,8 @@ def run_in_playwright_container(arg):
         f"{ROOT_DIR.name}:/home/pwuser/node_modules/",
         "-v",
         f"{ROOT_DIR.name}-npm-cache:/home/pwuser/.npm/",
+        "-v",
+        f"{ROOT_DIR.name}-pnpm-store:/home/pwuser/node_modules/.pnpm-store/",
         "-w",
         "/home/pwuser/",
         "-it",

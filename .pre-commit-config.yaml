@@ -1,7 +1,5 @@
-exclude: |
-  (?x)(
-      ^package-lock.json
-  )$
+exclude: ^pnpm-lock.yaml$
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
